@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173b32">
+  <meta name="description" content="Głosowy remanent magazynu — produkty, ceny netto, ilości i eksport do Excela.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Remanent Głosowy</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">MAGAZYN • SPIS Z NATURY</p>
+        <h1>Remanent Głosowy</h1>
+      </div>
+      <button id="installBtn" class="icon-btn" hidden aria-label="Zainstaluj aplikację">＋</button>
+    </header>
+
+    <section class="summary">
+      <div class="metric"><span>Dodane produkty</span><strong id="productCount">0</strong></div>
+      <div class="metric"><span>Łączna wartość netto</span><strong id="totalValue">0,00 zł</strong></div>
+    </section>
+
+    <section class="voice-card">
+      <div class="voice-icon" aria-hidden="true">🎙️</div>
+      <h2>Dodaj produkt głosem</h2>
+      <p class="hint">Powiedz np.: „Młotek, cena netto 25 zł, ilość 4 sztuki”.</p>
+      <button id="recordBtn" class="record" type="button">
+        <span class="mic">●</span><span id="recordLabel">Naciśnij i mów</span>
+      </button>
+      <p id="voiceStatus" class="status" role="status">Gotowy do pracy. Możesz też wpisać produkt ręcznie.</p>
+      <div id="heardBox" class="heard" hidden>
+        <span>Rozpoznany tekst</span>
+        <p id="heardText"></p>
+      </div>
+    </section>
+
+    <section class="manual-card">
+      <div class="section-head">
+        <h2>Dodaj / popraw produkt</h2>
+        <span class="small">Możesz edytować przed zapisem</span>
+      </div>
+      <form id="productForm">
+        <label>Nazwa produktu
+          <input id="name" name="name" placeholder="np. Młotek" autocomplete="off" required>
+        </label>
+        <div class="two">
+          <label>Cena netto / szt. (zł)
+            <input id="price" name="price" inputmode="decimal" placeholder="25,00" required>
+          </label>
+          <label>Ilość (szt.)
+            <input id="quantity" name="quantity" inputmode="numeric" placeholder="4" required>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button id="saveBtn" class="primary" type="submit">Dodaj do remanentu</button>
+          <button id="cancelEdit" class="secondary" type="button" hidden>Anuluj edycję</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <div class="section-head">
+        <div><h2>Pozycje remanentu</h2><span class="small" id="listInfo">Brak produktów</span></div>
+        <button id="clearBtn" class="text-btn" type="button">Wyczyść</button>
+      </div>
+      <div id="empty" class="empty">Tu pojawią się dodane produkty.</div>
+      <div id="productList" class="product-list"></div>
+    </section>
+
+    <section class="export-area">
+      <button id="exportBtn" class="primary export" type="button">⇩ Eksportuj do Excela (CSV)</button>
+      <p class="small">Plik CSV otworzysz w Excelu. Dane są zapisywane lokalnie w tej przeglądarce na tym telefonie.</p>
+    </section>
+    <footer>Remanent Głosowy • dane pozostają na Twoim urządzeniu</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
